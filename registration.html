@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registration Form</title>
+  <style>
+    form {
+      border: 1px solid #ccc;
+      padding: 15px;
+      width: 250px;
+      margin: 100px auto;
+    }
+    input {
+      display: block;
+      width: 95%;
+      margin: 5px 0;
+      padding: 5px;
+      border: 1px solid #aaa;
+    }
+    button {
+      background-color: green;
+      color: white;
+      border: none;
+      padding: 6px;
+      width: 100%;
+    }
+    #msg {
+      text-align: center;
+      color: blue;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+<form id="regForm">
+  <label>Name:</label>
+  <input type="text" required>
+  <label>Age:</label>
+  <input type="number" required>
+  <label>Email ID:</label>
+  <input type="email" required>
+  <label>Password:</label>
+  <input type="password" id="pass" required>
+  <label>Confirm Password:</label>
+  <input type="password" id="cpass" required>
+  <button type="submit">Register</button>
+</form>
+<p id="msg"></p>
+<script>
+  document.getElementById("regForm").onsubmit = function(e) {
+    e.preventDefault();
+    let p = document.getElementById("pass").value;
+    let c = document.getElementById("cpass").value;
+    let msg = document.getElementById("msg");
+    if (p === c)
+      msg.textContent = "You have successfully registered!";
+    else
+      msg.textContent = "Passwords do not match!";
+  };
+</script>
+</body>
+</html>
